@@ -39,15 +39,16 @@
   }
 
   /* 카드 이름 조각 */
-  function monthLabel(c) { return c.month <= 12 ? c.month + '월' : '특별패'; }
+  function monthLabel(c) { return (c.month >= 1 && c.month <= 12) ? c.month + '월' : '특별패'; }
+  function isSpecial(c) { return c.num === '00' || c.num === '49'; }
   function flowerName(c) {
-    if (c.num === '49') return '매화할머니';
-    if (c.num === '50') return '금옥새 복(福)';
+    if (c.num === '00') return '매화할머니';
+    if (c.num === '49') return '금옥새 복(福)';
     return c.flower;
   }
   function variantName(c) {
-    if (c.num === '49') return '시그니처 · 안내자';
-    if (c.num === '50') return '보너스 복패';
+    if (c.num === '00') return '시그니처 · 안내자';
+    if (c.num === '49') return '보너스 복패';
     return c.variant;
   }
   function haystack(c) {
@@ -69,7 +70,7 @@
 
   var MONTHS = [];
   for (var m = 1; m <= 12; m++) MONTHS.push({ key: String(m), label: m + '월' });
-  MONTHS.push({ key: 'special', label: '특별패 49 · 50' });
+  MONTHS.push({ key: 'special', label: '특별패 0 · 49' });
 
   function renderChips() {
     var html = '<button class="chip is-active" data-month="all" aria-pressed="true">전체</button>';
@@ -95,7 +96,7 @@
   function matches(c, q, deep) {
     if (state.month !== 'all') {
       if (state.month === 'special') {
-        if (c.month <= 12) return false;
+        if (!isSpecial(c)) return false;
       } else if (String(c.month) !== state.month) {
         return false;
       }
@@ -116,7 +117,7 @@
     }
     var html = list.map(function (c) {
       var thumb = (c.web || '').replace('guide-cards/', 'guide-cards/thumbs/');
-      var special = c.month > 12;
+      var special = isSpecial(c);
       return '<button class="card-tile' + (special ? ' is-special' : '') + '" data-num="' + c.num + '" ' +
         'aria-label="' + esc(c.title) + ' 해설 보기">' +
         '<span class="tile-fig">' +
@@ -242,14 +243,14 @@
 
     var sp = D.special;
     if (sp) {
-      html += '<h2 class="sec-title">특별한 두 장 — 49번과 50번</h2>';
+      html += '<h2 class="sec-title">특별한 두 장 — 0번과 49번</h2>';
       if (sp.intro && sp.intro.length) {
         html += '<div class="prose">' + sp.intro.map(function (p) {
           return '<p>' + rich(p) + '</p>';
         }).join('') + '</div>';
       }
       sp.methods.forEach(function (m, i) {
-        var target = m.title.match(/^(\d{2})/);
+        var target = m.title.match(/^(\d{1,2})/);
         html += '<div class="acc' + (i === 0 ? ' is-open' : '') + '">' +
           '<button class="acc-head" aria-expanded="' + (i === 0 ? 'true' : 'false') + '"' +
             (target ? ' data-goto="' + target[1] + '"' : '') + '>' +
@@ -346,7 +347,7 @@
     var idx = cards.findIndex(function (x) { return x.num === c.num; });
     var prev = cards[idx - 1];
     var next = cards[idx + 1];
-    var special = c.month > 12;
+    var special = isSpecial(c);
 
     var flowerSec = null;
     var secs = (c.sections || []).filter(function (s) {
@@ -373,7 +374,7 @@
         '<p class="m-badge">' + (special ? '특별한 두 장' : esc(monthLabel(c)) + ' · 열두 달의 꽃') + '</p>' +
         '<h2 class="m-title" id="modalTitle">' + esc(special ? flowerName(c) : c.title) + '</h2>' +
         '<p class="m-num">No. ' + esc(c.num) +
-          (c.num === '49' ? ' · 시그니처' : c.num === '50' ? ' · 보너스 복패' : '') + '</p>' +
+          (c.num === '00' ? ' · 시그니처' : c.num === '49' ? ' · 보너스 복패' : '') + '</p>' +
       '</div>' +
       '<ul class="m-keys">' + c.keywords.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>' +
       '<div class="m-sections">' + secs + '</div>' +
