@@ -396,7 +396,7 @@ window.GUIDE_DATA = {
     "중심 잡기",
     "할머니의 직언"
    ],
-   "image": "card_49_halmuni_final.png",
+   "image": "card_00_maehwa_final.png",
    "alt": "매화할머니",
    "sections": [
     {
@@ -418,7 +418,7 @@ window.GUIDE_DATA = {
    ],
    "quote": "\"이리저리 점만 치고 다니지 말고 네 속마음부터 들여다봐. 답은 이미 네 손안에 있는데, 괜히 겁먹고 남한테 물어보고 있는 거 아니니?\"",
    "note": null,
-   "web": "guide-cards/card_49_halmuni_final.webp"
+   "web": "guide-cards/card_00_maehwa_final.webp"
   },
   {
    "num": "01",
