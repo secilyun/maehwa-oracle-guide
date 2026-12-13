@@ -349,7 +349,8 @@
     var special = c.month > 12;
 
     var secs = (c.sections || []).map(function (s) {
-      var cls = s.label === '오늘의 처방' ? ' is-prescription' : '';
+      var cls = s.label === '오늘의 처방' ? ' is-prescription'
+        : (s.label === '꽃이야기' ? ' is-flower' : '');
       return '<div class="m-sec' + cls + '">' +
         (s.label ? '<h3>' + esc(s.label) + '</h3>' : '') +
         '<p>' + rich(s.text) + '</p></div>';
