@@ -608,9 +608,11 @@ table.months td:first-child { color: var(--wine); font-weight: 700; white-space:
   overscroll-behavior: contain;
   padding: 6px 16px calc(26px + var(--safe-b));
 }
-.modal-body { max-width: 860px; margin: 0 auto; }
+.modal-body { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; }
+.m-main { order: 2; }
 
 .m-figure {
+  order: 1;
   margin: 8px auto 0;
   width: min(54%, 208px);
   border-radius: 12px;
@@ -676,22 +678,27 @@ table.months td:first-child { color: var(--wine); font-weight: 700; white-space:
   margin-bottom: 6px;
 }
 .m-sec p { font-size: 15.5px; color: var(--ink); line-height: 1.78; }
-.m-sec.is-flower {
-  margin-top: 14px;
+/* 카드 그림 아래에 따로 놓는 꽃이야기 */
+.m-flower {
+  order: 3;
+  margin-top: 16px;
   border: 1px solid rgba(139, 26, 26, .14);
   border-left: 3px solid rgba(169, 133, 60, .8);
   border-radius: 3px 12px 12px 3px;
   background: linear-gradient(180deg, rgba(255, 252, 244, .96), rgba(247, 240, 224, .8));
   padding: 12px 15px 14px;
 }
-.m-sec.is-flower h3 {
+.m-flower h3 {
+  font-size: 13.5px;
+  font-weight: 700;
   color: var(--wine);
   display: flex;
   align-items: center;
   gap: 6px;
   letter-spacing: 1px;
+  margin-bottom: 6px;
 }
-.m-sec.is-flower h3::before {
+.m-flower h3::before {
   content: "";
   flex: 0 0 auto;
   width: 7px;
@@ -700,7 +707,7 @@ table.months td:first-child { color: var(--wine); font-weight: 700; white-space:
   background: linear-gradient(135deg, var(--gold-lt), var(--gold));
   transform: rotate(45deg);
 }
-.m-sec.is-flower p { font-size: 15px; line-height: 1.8; color: var(--ink-soft); }
+.m-flower p { font-size: 15px; line-height: 1.8; color: var(--ink-soft); }
 .m-sec.is-prescription {
   margin-top: 6px;
   border: 1px solid rgba(169, 133, 60, .45);
@@ -748,6 +755,7 @@ table.months td:first-child { color: var(--wine); font-weight: 700; white-space:
 }
 
 .m-nav {
+  order: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -806,34 +814,31 @@ table.months td:first-child { color: var(--wine); font-weight: 700; white-space:
   .modal-sheet::before { display: none; }
   .modal-x { top: 12px; right: 12px; }
   .modal-scroll { padding: 22px 32px 22px; }
-  .modal-body {
-    display: grid;
-    grid-template-columns: 268px 1fr;
-    grid-template-areas:
-      "fig head"
-      "fig keys"
-      "fig sections"
-      "fig quote"
-      "fig note"
-      "fig nav";
-    column-gap: 30px;
-    align-content: start;
-  }
+  /* 모달: 왼쪽 열에 카드 그림, 그 바로 아래에 꽃이야기 / 오른쪽 열에 점괘 설명 */
+  .modal-body { display: block; max-width: none; }
+  .modal-body::after { content: ""; display: block; clear: both; }
   .m-figure {
-    grid-area: fig;
-    width: 100%;
+    float: left;
+    width: 252px;
     max-width: 252px;
-    align-self: start;
+    margin: 6px 30px 0 0;
     position: static;
-    margin: 6px 0 0;
   }
-  .m-head { grid-area: head; text-align: left; margin-top: 4px; padding-right: 20px; }
-  .m-keys { grid-area: keys; justify-content: flex-start; margin: 10px 0 2px; }
-  .m-sections { grid-area: sections; margin-top: 12px; }
+  .m-flower {
+    clear: left;
+    float: left;
+    width: 252px;
+    margin: 16px 30px 0 0;
+    padding: 11px 13px 13px;
+  }
+  .m-flower p { font-size: 13.5px; line-height: 1.75; }
+  .m-main { margin-left: 282px; }
+  .m-head { text-align: left; margin-top: 4px; padding-right: 20px; }
+  .m-keys { justify-content: flex-start; margin: 10px 0 2px; }
+  .m-sections { margin-top: 12px; }
   .m-sec { padding-top: 11px; }
-  .m-quote { grid-area: quote; margin-top: 15px; padding: 13px 15px 12px; }
-  .m-note { grid-area: note; }
-  .m-nav { grid-area: nav; margin-top: 16px; padding-top: 12px; }
+  .m-quote { margin-top: 15px; padding: 13px 15px 12px; }
+  .m-nav { margin-top: 16px; padding-top: 12px; margin-left: 282px; }
   .m-title { font-size: 24px; }
 }
 

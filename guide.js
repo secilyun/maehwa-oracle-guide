@@ -348,16 +348,27 @@
     var next = cards[idx + 1];
     var special = c.month > 12;
 
-    var secs = (c.sections || []).map(function (s) {
-      var cls = s.label === '오늘의 처방' ? ' is-prescription'
-        : (s.label === '꽃이야기' ? ' is-flower' : '');
+    var flowerSec = null;
+    var secs = (c.sections || []).filter(function (s) {
+      /* 꽃이야기는 점괘 설명 사이가 아니라 카드 그림 아래에 따로 놓는다 */
+      if (s.label === '꽃이야기') { flowerSec = s; return false; }
+      return true;
+    }).map(function (s) {
+      var cls = s.label === '오늘의 처방' ? ' is-prescription' : '';
       return '<div class="m-sec' + cls + '">' +
         (s.label ? '<h3>' + esc(s.label) + '</h3>' : '') +
         '<p>' + rich(s.text) + '</p></div>';
     }).join('');
 
+    var flowerHtml = flowerSec
+      ? '<div class="m-flower"><h3>' + esc(flowerSec.label) + '</h3>' +
+        '<p>' + rich(flowerSec.text) + '</p></div>'
+      : '';
+
     modalBody.innerHTML =
       '<div class="m-figure"><img src="' + esc(c.web) + '" alt="' + esc(c.alt || c.title) + '" width="480" height="675" decoding="async"></div>' +
+      flowerHtml +
+      '<div class="m-main">' +
       '<div class="m-head">' +
         '<p class="m-badge">' + (special ? '특별한 두 장' : esc(monthLabel(c)) + ' · 열두 달의 꽃') + '</p>' +
         '<h2 class="m-title" id="modalTitle">' + esc(special ? flowerName(c) : c.title) + '</h2>' +
@@ -369,6 +380,7 @@
       (c.quote ? '<blockquote class="m-quote"><p class="q-label">매화할머니의 한마디</p>' +
         '<p class="q-text">' + rich(c.quote) + '</p></blockquote>' : '') +
       (c.note ? '<p class="m-note">※ ' + rich(c.note) + '</p>' : '') +
+      '</div>' +
       '<nav class="m-nav" aria-label="카드 넘기기">' +
         '<button type="button" data-step="-1"' + (prev ? '' : ' disabled') + '>‹ ' + (prev ? esc(prev.num) : '처음') + '</button>' +
         '<button type="button" class="m-copy" data-copy>🔗 링크 복사</button>' +
