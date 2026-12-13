@@ -310,7 +310,7 @@
         '<div class="prose">' + renderBlocks(D.deckKinds) + '</div>';
     }
     if (D.closing && D.closing.length) {
-      html += '<h2 class="sec-title">맺음말 — 매화할머니의 당부</h2>' +
+      html += '<h2 class="sec-title">맺음말</h2>' +
         '<div class="prose">' + D.closing.map(function (p) { return '<p class="lead">' + rich(p) + '</p>'; }).join('') + '</div>';
     }
     panel.innerHTML = html;
