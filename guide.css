@@ -538,6 +538,13 @@ table.months td:first-child { color: var(--wine); font-weight: 700; white-space:
   color: #a3907a;
   letter-spacing: .6px;
 }
+.foot-copyright {
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: #b3a28e;
+  line-height: 1.7;
+  letter-spacing: .2px;
+}
 .noscript { padding: 20px; text-align: center; color: var(--wine); }
 
 /* ═════════ 상세 모달 ═════════ */
